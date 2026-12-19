@@ -1,155 +1,139 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#fc8019">
-
-    <title>Food Menu | FoodieGo</title>
-
-    <link rel="stylesheet" href="style.css">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>FoodieExpress - Menu & Order</title>
+  <link rel="stylesheet" href="style.css" />
 </head>
 <body>
 
-    <!-- Header Section -->
-    <header>
-        <div class="container">
-            <div class="logo">
-                <img src="img/logo.png" alt="FoodieGo Logo">
-                <h1>FoodieGo</h1>
-            </div>
+  <!-- Navigation Header -->
+  <header class="navbar">
+    <div class="logo">🍽️ FoodieExpress</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="menu.html" class="active">Menu</a>
+      <a href="food.html">Foods</a>
+      <a href="contact.html">Contact</a>
+    </nav>
+    <button class="cart-toggle" onclick="toggleCart()">
+      🛒 Cart (<span id="cart-count">0</span>)
+    </button>
+  </header>
 
-            <nav>
-                <ul class="nav-links">
-                    <li><a href="index.html">Home</a></li>
-                    <li><a href="menu.html" class="active">Menu</a></li>
-                    <li><a href="about.html">About</a></li>
-                    <li><a href="contact.html">Contact</a></li>
-                    <li>
-                        <a href="#" id="cartLink">
-                            <i class="fas fa-shopping-cart"></i>
-                            Cart <span class="cart-count">0</span>
-                        </a>
-                    </li>
-                </ul>
-            </nav>
-        </div>
-    </header>
+  <main class="container">
 
-    <!-- Menu Section -->
-    <section class="menu-page">
-        <div class="container">
-
-            <div class="menu-header">
-                <span class="tagline">FRESH • TASTY • DELIVERED</span>
-                <h1>Explore Our Menu</h1>
-                <p>
-                    Discover delicious meals prepared with fresh ingredients.
-                    Your favourite food is just a few clicks away!
-                </p>
-            </div>
-
-            <!-- Food Categories -->
-            <div class="filter-buttons">
-                <button class="filter-btn active" data-category="all">
-                    <i class="fas fa-utensils"></i> All Items
-                </button>
-
-                <button class="filter-btn" data-category="pizza">
-                    <i class="fas fa-pizza-slice"></i> Pizza
-                </button>
-
-                <button class="filter-btn" data-category="burger">
-                    <i class="fas fa-hamburger"></i> Burgers
-                </button>
-
-                <button class="filter-btn" data-category="sandwich">
-                    <i class="fas fa-bread-slice"></i> Sandwiches
-                </button>
-            </div>
-
-            <!-- Menu Items Loaded Through JavaScript -->
-            <div class="food-grid" id="menuFoods">
-                <!-- JavaScript loads food items here -->
-            </div>
-
-        </div>
+    <!-- 1. Food Categories Section -->
+    <section class="card-section">
+      <h2>Food Categories</h2>
+      <div class="category-grid" id="category-buttons">
+        <button class="cat-btn active" data-category="All">🍽️ All</button>
+        <button class="cat-btn" data-category="Pizza">🍕 Pizza</button>
+        <button class="cat-btn" data-category="Burgers">🍔 Burgers</button>
+        <button class="cat-btn" data-category="Sushi">🍣 Sushi</button>
+        <button class="cat-btn" data-category="Noodles">🍜 Noodles</button>
+        <button class="cat-btn" data-category="Salads">🥗 Salads</button>
+        <button class="cat-btn" data-category="Desserts">🍰 Desserts</button>
+        <button class="cat-btn" data-category="Beverages">🍹 Beverages</button>
+      </div>
     </section>
 
-    <!-- Cart Modal -->
-    <div class="cart-modal" id="cartModal">
-        <div class="cart-content">
+    <!-- 2. Food Items Grid (Populated by script.js) -->
+    <section class="card-section">
+      <div class="section-header">
+        <h2 id="menu-title">All Items</h2>
+        <input type="text" id="search-input" placeholder="Search dishes..." />
+      </div>
+      <div class="food-grid" id="food-grid"></div>
+    </section>
 
-            <div class="cart-header">
-                <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
-                <span class="close-btn" id="closeCart">&times;</span>
-            </div>
-
-            <div class="cart-body">
-                <div id="cartItems">
-                    <p class="empty-cart-message">
-                        Your cart is empty. Explore our menu!
-                    </p>
-                </div>
-
-                <div class="cart-footer">
-                    <div class="cart-total">
-                        <h3>Total: ₹<span id="cartTotal">0.00</span></h3>
-                    </div>
-
-                    <button class="btn-primary checkout-btn" id="checkoutBtn">
-                        Proceed to Checkout
-                        <i class="fas fa-arrow-right"></i>
-                    </button>
-                </div>
-            </div>
-
+    <!-- 3. Payment Methods & Checkout -->
+    <section class="card-section" id="checkout-section">
+      <h2>Checkout & Payment Methods</h2>
+      <div class="checkout-layout">
+        <div class="cart-summary">
+          <h3>Your Order</h3>
+          <div id="cart-items">
+            <p class="muted">Your cart is empty. Add items from the menu above.</p>
+          </div>
+          <div class="cart-totals">
+            <div><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div><span>Delivery Fee</span><span id="delivery-fee">₹0</span></div>
+            <div class="total-row"><span>Total</span><span id="grand-total">₹0</span></div>
+          </div>
         </div>
-    </div>
 
-    <!-- Footer -->
-    <footer>
-        <div class="container">
-
-            <div class="footer-content">
-
-                <div class="footer-section">
-                    <h3><i class="fas fa-utensils"></i> FoodieGo</h3>
-                    <p>
-                        Great food, great mood! Enjoy your favourite meals
-                        delivered fresh to your doorstep.
-                    </p>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Quick Links</h3>
-                    <ul>
-                        <li><a href="index.html">Home</a></li>
-                        <li><a href="menu.html">Menu</a></li>
-                        <li><a href="about.html">About</a></li>
-                        <li><a href="contact.html">Contact</a></li>
-                    </ul>
-                </div>
-
-                <div class="footer-section">
-                    <h3>Customer Support</h3>
-                    <p><i class="fas fa-clock"></i> Support hours: 9 AM – 9 PM</p>
-                    <p><i class="fas fa-truck"></i> Fresh food delivery</p>
-                    <p><i class="fas fa-envelope"></i> Contact us through our Contact page</p>
-                </div>
-
-            </div>
-
-            <div class="footer-bottom">
-                <p>&copy; 2026 FoodieGo. All rights reserved.</p>
-            </div>
-
+        <div class="payment-box">
+          <h3>Payment Methods</h3>
+          <div class="payment-list">
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Credit Card" checked />
+              <span>💳 Credit Card</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Debit Card" />
+              <span>🏦 Debit Card</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="UPI" />
+              <span>📱 UPI</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Cash on Delivery" />
+              <span>💵 Cash on Delivery</span>
+            </label>
+            <label class="payment-option">
+              <input type="radio" name="payment" value="Mobile Wallet" />
+              <span>📱 Mobile Wallet</span>
+            </label>
+          </div>
+          <button class="primary-btn" id="place-order-btn" onclick="placeOrder()">
+            Place Order
+          </button>
+          <p id="order-feedback" class="feedback"></p>
         </div>
-    </footer>
+      </div>
+    </section>
 
-    <script src="script.js"></script>
+    <!-- 4. Order Status Tracker -->
+    <section class="card-section" id="status-section">
+      <div class="section-header">
+        <h2>Order Status</h2>
+        <span id="order-id-label" class="muted">No active order</span>
+      </div>
 
+      <div class="status-tracker">
+        <div class="status-step" data-status="Pending">
+          <div class="emoji">⏳</div>
+          <div>Pending</div>
+        </div>
+        <div class="status-step" data-status="Preparing">
+          <div class="emoji">🔄</div>
+          <div>Preparing</div>
+        </div>
+        <div class="status-step" data-status="Out for Delivery">
+          <div class="emoji">🛵</div>
+          <div>Out for Delivery</div>
+        </div>
+        <div class="status-step" data-status="Delivered">
+          <div class="emoji">✅</div>
+          <div>Delivered</div>
+        </div>
+        <div class="status-step" data-status="Cancelled">
+          <div class="emoji">❌</div>
+          <div>Cancelled</div>
+        </div>
+      </div>
+
+      <div class="status-actions">
+        <button class="secondary-btn" onclick="nextStatus()">Next Status (Demo)</button>
+        <button class="danger-btn" onclick="cancelOrder()">❌ Cancel Order</button>
+      </div>
+    </section>
+
+  </main>
+
+  <script src="script.js"></script>
 </body>
 </html>
