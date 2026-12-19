@@ -21,11 +21,10 @@ body {
   color: var(--text);
 }
 
-/* Navbar */
 .navbar {
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
   background: var(--surface);
   border-bottom: 1px solid var(--border);
   padding: 14px 24px;
@@ -37,8 +36,8 @@ body {
 }
 
 .logo {
-  font-size: 1.25rem;
-  font-weight: 700;
+  font-size: 1.3rem;
+  font-weight: 800;
   color: var(--primary);
 }
 
@@ -62,17 +61,16 @@ body {
   background: var(--primary);
   color: #fff;
   border: none;
-  padding: 8px 16px;
+  padding: 8px 18px;
   border-radius: 999px;
   font-weight: 600;
   cursor: pointer;
 }
 
-/* Layout */
 .container {
-  max-width: 1100px;
+  max-width: 1180px;
   margin: 24px auto;
-  padding: 0 16px 48px;
+  padding: 0 16px 56px;
 }
 
 .card-section {
@@ -92,36 +90,102 @@ body {
   margin-bottom: 16px;
 }
 
-.card-section h2 {
-  margin: 0 0 16px;
-  font-size: 1.3rem;
+.section-header h2,
+.section-header h3 {
+  margin: 0;
 }
 
-.section-header h2 {
-  margin: 0;
+.card-section h2 {
+  margin: 0 0 14px;
+  font-size: 1.35rem;
 }
 
 .muted {
   color: var(--muted);
-  font-size: 0.95rem;
+  font-size: 0.92rem;
 }
 
-/* Categories */
+/* Diet Toggle */
+.diet-toggle {
+  display: flex;
+  gap: 8px;
+}
+
+.diet-btn {
+  padding: 6px 14px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--surface);
+  font-size: 0.88rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.diet-btn.active {
+  background: #1f2937;
+  color: #fff;
+  border-color: #1f2937;
+}
+
+.diet-btn.veg.active {
+  background: var(--success);
+  border-color: var(--success);
+}
+
+.diet-btn.nonveg.active {
+  background: var(--danger);
+  border-color: var(--danger);
+}
+
+/* Main Category Tabs */
+.main-cat-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 14px;
+  padding-bottom: 14px;
+  border-bottom: 1px solid var(--border);
+}
+
+.main-cat-btn {
+  padding: 9px 16px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: #f9fafb;
+  font-weight: 600;
+  font-size: 0.92rem;
+  cursor: pointer;
+  transition: 0.15s ease;
+}
+
+.main-cat-btn:hover {
+  border-color: var(--primary);
+  color: var(--primary);
+}
+
+.main-cat-btn.active {
+  background: var(--primary);
+  border-color: var(--primary);
+  color: #fff;
+}
+
+/* Sub-Category Grid */
 .category-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(120px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(175px, 1fr));
   gap: 10px;
 }
 
 .cat-btn {
-  padding: 12px 10px;
+  padding: 10px 12px;
   border: 1px solid var(--border);
   border-radius: 10px;
   background: var(--surface);
-  font-size: 0.95rem;
+  font-size: 0.88rem;
   font-weight: 500;
   cursor: pointer;
-  transition: 0.2s ease;
+  text-align: left;
+  transition: 0.15s ease;
 }
 
 .cat-btn:hover {
@@ -130,23 +194,49 @@ body {
 }
 
 .cat-btn.active {
-  background: var(--primary);
+  background: #fff3ee;
   border-color: var(--primary);
-  color: #fff;
+  color: var(--primary-dark);
+  font-weight: 700;
 }
 
-/* Search & Food Grid */
-#search-input {
+.cat-btn.hidden {
+  display: none;
+}
+
+/* Toolbar & Food Grid */
+.toolbar {
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+
+#search-input,
+#sort-select,
+#upi-id {
   padding: 10px 14px;
   border: 1px solid var(--border);
   border-radius: 8px;
-  min-width: 220px;
   font-size: 0.95rem;
+  background: #fff;
+}
+
+#search-input {
+  min-width: 220px;
+}
+
+#upi-id {
+  width: 100%;
+  margin-bottom: 14px;
+}
+
+.hidden {
+  display: none;
 }
 
 .food-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
   gap: 16px;
 }
 
@@ -165,9 +255,39 @@ body {
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
 }
 
-.food-emoji {
-  font-size: 2.2rem;
+.food-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
   margin-bottom: 8px;
+}
+
+.food-emoji {
+  font-size: 2rem;
+}
+
+.diet-badge {
+  font-size: 0.72rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+
+.diet-badge.veg {
+  background: #dcfce7;
+  color: #166534;
+}
+
+.diet-badge.nonveg {
+  background: #fee2e2;
+  color: #991b1b;
+}
+
+.food-cat-label {
+  font-size: 0.75rem;
+  color: var(--primary);
+  font-weight: 600;
+  margin-bottom: 4px;
 }
 
 .food-name {
@@ -178,8 +298,9 @@ body {
 
 .food-desc {
   color: var(--muted);
-  font-size: 0.88rem;
+  font-size: 0.86rem;
   margin-bottom: 12px;
+  line-height: 1.4;
 }
 
 .food-footer {
@@ -190,14 +311,14 @@ body {
 
 .food-price {
   font-weight: 700;
-  font-size: 1.05rem;
+  font-size: 1.08rem;
 }
 
 .add-btn {
   background: #fff3ee;
   color: var(--primary);
   border: 1px solid var(--primary);
-  padding: 6px 12px;
+  padding: 6px 14px;
   border-radius: 8px;
   font-weight: 600;
   cursor: pointer;
@@ -255,11 +376,12 @@ body {
 .cart-totals > div {
   display: flex;
   justify-content: space-between;
+  font-size: 0.95rem;
 }
 
 .total-row {
   font-weight: 700;
-  font-size: 1.1rem;
+  font-size: 1.12rem;
   border-top: 1px solid var(--border);
   padding-top: 10px;
 }
@@ -281,11 +403,11 @@ body {
   cursor: pointer;
 }
 
-.payment-option:hover {
-  background: #fafafa;
+.payment-option.selected {
+  border-color: var(--primary);
+  background: #fff7f4;
 }
 
-/* Buttons */
 .primary-btn,
 .secondary-btn,
 .danger-btn {
@@ -315,6 +437,14 @@ body {
 .danger-btn {
   background: #fee2e2;
   color: var(--danger);
+}
+
+.text-btn {
+  background: none;
+  border: none;
+  color: var(--danger);
+  font-weight: 600;
+  cursor: pointer;
 }
 
 .feedback {
