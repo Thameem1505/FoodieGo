@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>FoodieGo - Menu & Order</title>
+  <title>FoodieGo - Full Menu & Order</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -16,47 +16,114 @@
       <a href="food.html">Foods</a>
       <a href="contact.html">Contact</a>
     </nav>
-    <button class="cart-toggle" onclick="toggleCart()">
+    <button class="cart-toggle" onclick="scrollToSection('checkout-section')">
       🛒 Cart (<span id="cart-count">0</span>)
     </button>
   </header>
 
   <main class="container">
 
+    <!-- 1. Food Categories & Sub-Categories -->
     <section class="card-section">
-      <h2>Food Categories</h2>
+      <div class="section-header">
+        <h2>Food Categories</h2>
+        <div class="diet-toggle" id="diet-toggle">
+          <button class="diet-btn active" data-diet="All">All</button>
+          <button class="diet-btn veg" data-diet="Veg">🟢 Veg</button>
+          <button class="diet-btn nonveg" data-diet="Non-Veg">🔴 Non-Veg</button>
+        </div>
+      </div>
+
+      <!-- Main Category Tabs -->
+      <div class="main-cat-bar" id="main-cat-bar">
+        <button class="main-cat-btn active" data-main="All">🍽️ All</button>
+        <button class="main-cat-btn" data-main="Pizza">🍕 Pizza</button>
+        <button class="main-cat-btn" data-main="Burgers">🍔 Burgers</button>
+        <button class="main-cat-btn" data-main="Sushi">🍣 Sushi</button>
+        <button class="main-cat-btn" data-main="Noodles">🍜 Noodles</button>
+        <button class="main-cat-btn" data-main="Salads">🥗 Salads</button>
+        <button class="main-cat-btn" data-main="Desserts">🍰 Desserts</button>
+        <button class="main-cat-btn" data-main="Beverages">🍹 Beverages</button>
+      </div>
+
+      <!-- 21 Sub-Category Filter Buttons -->
       <div class="category-grid" id="category-buttons">
-        <button class="cat-btn active" data-category="All">🍽️ All</button>
-        <button class="cat-btn" data-category="Pizza">🍕 Pizza</button>
-        <button class="cat-btn" data-category="Burgers">🍔 Burgers</button>
-        <button class="cat-btn" data-category="Sushi">🍣 Sushi</button>
-        <button class="cat-btn" data-category="Noodles">🍜 Noodles</button>
-        <button class="cat-btn" data-category="Salads">🥗 Salads</button>
-        <button class="cat-btn" data-category="Desserts">🍰 Desserts</button>
-        <button class="cat-btn" data-category="Beverages">🍹 Beverages</button>
+        <button class="cat-btn active" data-category="All" data-main="All">All Sub-Categories</button>
+
+        <!-- Pizza -->
+        <button class="cat-btn" data-category="Veg Pizza" data-main="Pizza">🍕 Veg Pizza</button>
+        <button class="cat-btn" data-category="Non-Veg Pizza" data-main="Pizza">🍕 Non-Veg Pizza</button>
+        <button class="cat-btn" data-category="Cheese & Stuffed Crust Pizza" data-main="Pizza">🧀 Stuffed Crust Pizza</button>
+
+        <!-- Burgers -->
+        <button class="cat-btn" data-category="Veg Burgers" data-main="Burgers">🍔 Veg Burgers</button>
+        <button class="cat-btn" data-category="Chicken Burgers" data-main="Burgers">🍗 Chicken Burgers</button>
+        <button class="cat-btn" data-category="Double & Cheese Burgers" data-main="Burgers">🧀 Double & Cheese Burgers</button>
+
+        <!-- Sushi -->
+        <button class="cat-btn" data-category="Veg Sushi" data-main="Sushi">🥒 Veg Sushi</button>
+        <button class="cat-btn" data-category="Seafood & Salmon Sushi" data-main="Sushi">🍣 Seafood & Salmon Sushi</button>
+        <button class="cat-btn" data-category="Tempura & Spicy Rolls" data-main="Sushi">🌶️ Tempura & Spicy Rolls</button>
+
+        <!-- Noodles -->
+        <button class="cat-btn" data-category="Veg Noodles" data-main="Noodles">🍜 Veg Noodles</button>
+        <button class="cat-btn" data-category="Chicken & Egg Noodles" data-main="Noodles">🍗 Chicken & Egg Noodles</button>
+        <button class="cat-btn" data-category="Ramen & Soup Bowls" data-main="Noodles">🥣 Ramen & Soup Bowls</button>
+
+        <!-- Salads -->
+        <button class="cat-btn" data-category="Garden & Greens" data-main="Salads">🥗 Garden & Greens</button>
+        <button class="cat-btn" data-category="Protein Bowls" data-main="Salads">💪 Protein Bowls</button>
+        <button class="cat-btn" data-category="Pasta & Grain Salads" data-main="Salads">🍝 Pasta & Grain Salads</button>
+
+        <!-- Desserts -->
+        <button class="cat-btn" data-category="Cakes & Pastries" data-main="Desserts">🍰 Cakes & Pastries</button>
+        <button class="cat-btn" data-category="Brownies, Cookies & Ice Cream" data-main="Desserts">🍦 Brownies & Ice Cream</button>
+        <button class="cat-btn" data-category="Indian Sweets & Fusion Desserts" data-main="Desserts">🍮 Indian Sweets & Fusion</button>
+
+        <!-- Beverages -->
+        <button class="cat-btn" data-category="Hot Drinks" data-main="Beverages">☕ Hot Drinks</button>
+        <button class="cat-btn" data-category="Cold & Iced Drinks" data-main="Beverages">🧋 Cold & Iced Drinks</button>
+        <button class="cat-btn" data-category="Mocktails, Shakes & Juices" data-main="Beverages">🍹 Mocktails & Shakes</button>
       </div>
     </section>
 
+    <!-- 2. Menu Items Grid -->
     <section class="card-section">
       <div class="section-header">
-        <h2 id="menu-title">All Items</h2>
-        <input type="text" id="search-input" aria-label="Search dishes" placeholder="Search dishes..." />
+        <div>
+          <h2 id="menu-title">All Items</h2>
+          <span class="muted" id="item-count">0 dishes available</span>
+        </div>
+        <div class="toolbar">
+          <input type="text" id="search-input" aria-label="Search dishes" placeholder="Search dishes..." />
+          <select id="sort-select" aria-label="Sort dishes">
+            <option value="default">Sort: Recommended</option>
+            <option value="price-asc">Price: Low to High</option>
+            <option value="price-desc">Price: High to Low</option>
+          </select>
+        </div>
       </div>
       <div class="food-grid" id="food-grid"></div>
     </section>
 
+    <!-- 3. Checkout & Payment Methods -->
     <section class="card-section" id="checkout-section">
       <h2>Checkout & Payment Methods</h2>
       <div class="checkout-layout">
         <div class="cart-summary">
-          <h3>Your Order</h3>
+          <div class="section-header">
+            <h3>Your Order</h3>
+            <button class="text-btn" onclick="clearCart()">Clear Cart</button>
+          </div>
           <div id="cart-items">
             <p class="muted">Your cart is empty. Add items from the menu above.</p>
           </div>
           <div class="cart-totals">
             <div><span>Subtotal</span><span id="subtotal">₹0</span></div>
+            <div><span>Packaging Charge</span><span id="packaging-fee">₹0</span></div>
+            <div><span>GST (5%)</span><span id="gst-fee">₹0</span></div>
             <div><span>Delivery Fee</span><span id="delivery-fee">₹0</span></div>
-            <div class="total-row"><span>Total</span><span id="grand-total">₹0</span></div>
+            <div class="total-row"><span>Grand Total</span><span id="grand-total">₹0</span></div>
           </div>
         </div>
 
@@ -97,6 +164,7 @@
       </div>
     </section>
 
+    <!-- 4. Live Order Status Tracker -->
     <section class="card-section" id="status-section">
       <div class="section-header">
         <h2>Order Status</h2>
