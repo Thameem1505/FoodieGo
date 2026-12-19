@@ -1,0 +1,155 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#fc8019">
+
+    <title>Food Menu | FoodieGo</title>
+
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- Header Section -->
+    <header>
+        <div class="container">
+            <div class="logo">
+                <img src="img/logo.png" alt="FoodieGo Logo">
+                <h1>FoodieGo</h1>
+            </div>
+
+            <nav>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="menu.html" class="active">Menu</a></li>
+                    <li><a href="about.html">About</a></li>
+                    <li><a href="contact.html">Contact</a></li>
+                    <li>
+                        <a href="#" id="cartLink">
+                            <i class="fas fa-shopping-cart"></i>
+                            Cart <span class="cart-count">0</span>
+                        </a>
+                    </li>
+                </ul>
+            </nav>
+        </div>
+    </header>
+
+    <!-- Menu Section -->
+    <section class="menu-page">
+        <div class="container">
+
+            <div class="menu-header">
+                <span class="tagline">FRESH • TASTY • DELIVERED</span>
+                <h1>Explore Our Menu</h1>
+                <p>
+                    Discover delicious meals prepared with fresh ingredients.
+                    Your favourite food is just a few clicks away!
+                </p>
+            </div>
+
+            <!-- Food Categories -->
+            <div class="filter-buttons">
+                <button class="filter-btn active" data-category="all">
+                    <i class="fas fa-utensils"></i> All Items
+                </button>
+
+                <button class="filter-btn" data-category="pizza">
+                    <i class="fas fa-pizza-slice"></i> Pizza
+                </button>
+
+                <button class="filter-btn" data-category="burger">
+                    <i class="fas fa-hamburger"></i> Burgers
+                </button>
+
+                <button class="filter-btn" data-category="sandwich">
+                    <i class="fas fa-bread-slice"></i> Sandwiches
+                </button>
+            </div>
+
+            <!-- Menu Items Loaded Through JavaScript -->
+            <div class="food-grid" id="menuFoods">
+                <!-- JavaScript loads food items here -->
+            </div>
+
+        </div>
+    </section>
+
+    <!-- Cart Modal -->
+    <div class="cart-modal" id="cartModal">
+        <div class="cart-content">
+
+            <div class="cart-header">
+                <h2><i class="fas fa-shopping-bag"></i> Your Cart</h2>
+                <span class="close-btn" id="closeCart">&times;</span>
+            </div>
+
+            <div class="cart-body">
+                <div id="cartItems">
+                    <p class="empty-cart-message">
+                        Your cart is empty. Explore our menu!
+                    </p>
+                </div>
+
+                <div class="cart-footer">
+                    <div class="cart-total">
+                        <h3>Total: ₹<span id="cartTotal">0.00</span></h3>
+                    </div>
+
+                    <button class="btn-primary checkout-btn" id="checkoutBtn">
+                        Proceed to Checkout
+                        <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+
+            <div class="footer-content">
+
+                <div class="footer-section">
+                    <h3><i class="fas fa-utensils"></i> FoodieGo</h3>
+                    <p>
+                        Great food, great mood! Enjoy your favourite meals
+                        delivered fresh to your doorstep.
+                    </p>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="menu.html">Menu</a></li>
+                        <li><a href="about.html">About</a></li>
+                        <li><a href="contact.html">Contact</a></li>
+                    </ul>
+                </div>
+
+                <div class="footer-section">
+                    <h3>Customer Support</h3>
+                    <p><i class="fas fa-clock"></i> Support hours: 9 AM – 9 PM</p>
+                    <p><i class="fas fa-truck"></i> Fresh food delivery</p>
+                    <p><i class="fas fa-envelope"></i> Contact us through our Contact page</p>
+                </div>
+
+            </div>
+
+            <div class="footer-bottom">
+                <p>&copy; 2026 FoodieGo. All rights reserved.</p>
+            </div>
+
+        </div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
